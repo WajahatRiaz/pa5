@@ -356,7 +356,15 @@ if SESSION == 'tvm':
                 (WORK / 'results' / 'task2.json').read_text()).get('tune_time_s', {}).get(tag, float('nan'))
             BUILDS[(tag, 'tuned')] = (ex, t, built)
             print('{}: MetaSchedule {} -> {:.0f}s; {}'.format(tag, kw, t, {k: len(v) for k, v in schedule_report(built).items()}))
+    # The timing above covers the search as well. Rebuild once from the saved records so that the
+    # report can separate the one-off tuning search from the compile time of the tuned module.
+    REBUILD_TIME = {}
+    for tag, mod in [('resnet18', mod_r), ('gpt2', mod_g)]:
+        if (tag, 'tuned') in BUILDS:
+            _, REBUILD_TIME[tag], _ = tvm_build(mod, tune_dir=WORK / 'tuning' / tag, tune_trials=0)
+            print('{}: rebuild from tuning records (no search) in {:.1f}s'.format(tag, REBUILD_TIME[tag]))
     save_result('task2', {'tune_time_s': TUNE_TIME, 'tune_budget': TUNE,
+                          'tuned_compile_s': REBUILD_TIME,
                           'compile_time_s': {'{}_{}'.format(*k): v[1] for k, v in BUILDS.items()}})
 
 # %% [markdown]

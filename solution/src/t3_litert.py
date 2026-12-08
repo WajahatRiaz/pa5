@@ -246,7 +246,13 @@ if SESSION == 'litert':
                 key = 'xnnpack' if xnn else 'builtin'
                 deleg = re.search(r'Explicitly applied XNNPACK delegate.*', out)
                 avg = re.search(r'Inference \(avg\):\s*([\d.e+]+)', out)
+                # "... w/ N delegate kernels" = N delegate partitions; the in-process absl log of
+                # the interpreter is not captured on this build, so take the count from the tool.
+                parts = re.search(r'w/ (\d+) delegate kernels', out)
+                nodes = re.search(r'Number of nodes executed: (\d+)', out)
                 T3_2[name]['bm_' + key] = {'delegation': deleg.group(0) if deleg else None,
+                                           'partitions': int(parts.group(1)) if parts else None,
+                                           'nodes_executed': int(nodes.group(1)) if nodes else None,
                                            'avg_us': float(avg.group(1)) if avg else None,
                                            'by_node_type': summary_by_node_type(out)[:10]}
                 print('\n{} [{}] {}'.format(name, key, deleg.group(0) if deleg else ''))
@@ -288,7 +294,7 @@ if SESSION == 'litert':
         t0 = time.perf_counter()
         qt = quantizer.Quantizer(str(TFL[name]))
         qt.load_quantization_recipe(recipe.dynamic_wi8_afp32())
-        qt.quantize().export_model(str(q_path))
+        qt.quantize().export_model(str(q_path), overwrite=True)   # re-runs must replace the file
         T3_3[name] = {'quantize_s': time.perf_counter() - t0}
         for kind, p in [('fp32', TFL[name]), ('int8', q_path)]:
             it = make_interp(p)

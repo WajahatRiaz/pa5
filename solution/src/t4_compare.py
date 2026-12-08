@@ -68,12 +68,16 @@ for tag, Tn in [('resnet18', 'ResNet-18'), ('gpt2', 'GPT-2')]:
     t24 = get(R2, 'T2_4', tag, default={})
     t33 = get(R3, 'T3_3', tag, default={})
     t32 = get(R3, 'T3_2', tag, default={})
+    secs = lambda v: v if isinstance(v, str) else '{:.1f}'.format(v)
     rows += [
         [Tn, 'PyTorch eager', get(t24, 'torch_ms'), '-'],
         [Tn, 'TVM ({} build)'.format(get(t24, 'build')), get(t24, 'tvm_ms'),
-         'compile {} s + tuning {} s'.format(get(R2, 'compile_time_s', '{}_tuned'.format(tag)), get(R2, 'tune_time_s', tag))],
-        [Tn, 'LiteRT FP32 (XNNPACK)', get(t32, 'xnnpack_ms'), 'convert {} s'.format(get(R3, 'T3_1', 'convert', tag, 'seconds'))],
+         'tuning {} s (one-off) + compile {} s'.format(secs(get(R2, 'tune_time_s', tag)),
+                                                       secs(get(R2, 'tuned_compile_s', tag)))],
+        [Tn, 'LiteRT FP32 (XNNPACK)', get(t32, 'xnnpack_ms'),
+         'convert {} s'.format(secs(get(R3, 'T3_1', 'convert', tag, 'seconds')))],
         [Tn, 'LiteRT FP32 (built-in)', get(t32, 'builtin_ms'), '-'],
-        [Tn, 'LiteRT INT8 dyn-range (XNNPACK)', get(t33, 'int8', 'ms'), 'quantize {} s'.format(get(t33, 'quantize_s'))],
+        [Tn, 'LiteRT INT8 dyn-range (XNNPACK)', get(t33, 'int8', 'ms'),
+         'convert + quantize {} s'.format(secs(get(t33, 'quantize_s')))],
     ]
 save_table('T4_2_latency', ['model', 'runtime', 'median latency (ms)', 'compilation / conversion time'], rows)
