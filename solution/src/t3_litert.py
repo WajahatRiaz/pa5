@@ -218,11 +218,23 @@ if SESSION == 'litert':
         return out
 
     def summary_by_node_type(out):
-        """Rows of the 'Summary by node type' table of the regular-run profile."""
+        """Rows of the 'Summary by node type' table of the regular-run profile.
+        The tool separates the columns with tabs and pads them with spaces, and a node type may
+        itself contain spaces ('Convolution (NHWC, F32) IGEMM'), so split on tabs, not whitespace."""
         prof = out[out.find(PROFILE_HEADER):]
         sec = prof[prof.find('Summary by node type'):]
-        rows = re.findall(r'^\s+(\S[^\t]*?)\s+\t\s*(\d+)\s+\t\s*([\d.]+)\s+\t\s*([\d.]+)%', sec, re.M)
-        return [(n.strip(), int(c), float(ms), float(p)) for n, c, ms, p in rows]
+        rows = []
+        for line in sec.splitlines()[1:]:
+            cells = [c.strip() for c in line.split('\t') if c.strip()]
+            if len(cells) >= 4 and not cells[0].startswith('['):
+                try:
+                    rows.append((cells[0], int(cells[1]), float(cells[2]), float(cells[3].rstrip('%'))))
+                    continue
+                except ValueError:
+                    pass
+            if rows:          # the table ends at the first non-data line after it
+                break
+        return rows
 
     try:
         if not BM.exists():

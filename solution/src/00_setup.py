@@ -31,13 +31,14 @@
 # %%
 # ===================== Configuration =====================
 import os
+_flag = lambda name, default='1': os.environ.get(name, default) not in ('0', 'false', 'False')
 SESSION = os.environ.get('AI624_SESSION') or 'tvm'   # 'tvm' | 'litert' | 'llamacpp'
 NUM_THREADS = 2            # every reported timing uses 2 threads
-WORK_DIR = None            # None = platform default
+WORK_DIR = os.environ.get('AI624_WORK') or None      # None = platform default
 PIN_CPUS = None            # e.g. [0, 2] on a laptop
-RUN_TUNING = True          # T2.4 MetaSchedule tuning (long, run once; records are reused)
-RUN_PERPLEXITY = True      # T8.1 / T8.2 / T9 perplexity runs (long)
-RUN_LLAMA_BENCH = True     # T7.2 / T9 llama-bench sweeps (long)
+RUN_TUNING = _flag('AI624_RUN_TUNING')          # T2.4 MetaSchedule tuning (long, run once; records are reused)
+RUN_PERPLEXITY = _flag('AI624_RUN_PERPLEXITY')  # T8.1 / T8.2 / T9 perplexity runs (long)
+RUN_LLAMA_BENCH = _flag('AI624_RUN_LLAMA_BENCH')  # T7.2 / T9 llama-bench sweeps (long)
 SEED = 0
 
 PINS = {
