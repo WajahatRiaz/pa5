@@ -1,0 +1,10 @@
+# SESSION = 'litert'  (Tasks 1, 3, 4) - use a separate environment from TVM
+ai-edge-litert==2.2.0
+litert-torch==0.9.4         # installs its own torch/jax versions
+ai-edge-quantizer==0.9.0    # required by litert-torch 0.9.4
+tflite                      # FlatBuffer schema, to read fused_activation_function etc.
+transformers
+datasets
+numpy
+matplotlib
+# on your own computer only:  ai-edge-model-explorer==0.1.34

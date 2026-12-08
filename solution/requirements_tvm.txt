@@ -1,0 +1,12 @@
+# SESSION = 'tvm'  (Tasks 1, 2, 4) - Python 3.10-3.13, CPU only
+apache-tvm==0.25.0
+apache-tvm-ffi==0.1.12      # the only ABI-compatible release for apache-tvm 0.25.0
+torch<2.14                  # CPU wheel: --index-url https://download.pytorch.org/whl/cpu
+torchvision
+transformers
+datasets
+numpy
+matplotlib
+xgboost                     # MetaSchedule cost model
+psutil
+cloudpickle

@@ -1,0 +1,10 @@
+# SESSION = 'llamacpp'  (Tasks 5-9)
+# gguf-py must come from the same llama.cpp checkout:  pip install -e llama.cpp/gguf-py
+huggingface_hub
+sentencepiece
+safetensors
+datasets
+transformers
+numpy
+matplotlib
+cmake

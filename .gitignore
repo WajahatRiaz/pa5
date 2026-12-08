@@ -1,0 +1,22 @@
+# Jupyter
+.ipynb_checkpoints/
+Untitled*.ipynb
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venvs/
+
+# Local run artifacts (rebuildable; often >50 MB)
+*.gguf
+*.tflite
+*.pt2
+*.so
+*.zip
+
+# Work/scratch live under ~/ai624, not this repo. Keep them out if copied here.
+work/
+scratch/
+ai624/
