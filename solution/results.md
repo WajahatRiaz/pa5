@@ -39,11 +39,13 @@
 
 ## Use of Generative AI Tools
 
-I used a generative AI coding assistant (Claude, Anthropic) to explain concepts and to draft parts of the analysis
-code — the operator counters, the Q8_0/Q4_0 dequantizer, the memory-bandwidth benchmark, and the roofline and
-memory-budget arithmetic. I reviewed and ran all of the code myself, checked every result against an independent
-cross-check where one existed (gguf-py's reference dequantizer for T5.2, `llama-bench`'s own model sizes for T5.3,
-PyTorch eager for T2.4/T3.1), and every measurement reported here comes from my own runs on the machine above.
+I used a generative AI coding assistant (Claude, Anthropic) to explain concepts; to draft parts of the analysis
+code (operator counters, the Q8_0/Q4_0 dequantizer, the memory-bandwidth benchmark, and the roofline and
+memory-budget arithmetic); to generate plots (roofline and Pareto figures); and to set up and manage the Python
+environments and other dependencies across the TVM, LiteRT, and llama.cpp sessions. I reviewed and ran all of the
+code myself, checked every result against an independent cross-check where one existed (gguf-py's reference
+dequantizer for T5.2, `llama-bench`'s own model sizes for T5.3, PyTorch eager for T2.4/T3.1), and every measurement
+reported here comes from my own runs on the machine above.
 
 
 ## Part A: Compiler-Generated Versus Library-Dispatched Kernels
