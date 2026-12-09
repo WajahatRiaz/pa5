@@ -46,9 +46,9 @@ cross-check where one existed (gguf-py's reference dequantizer for T5.2, `llama-
 PyTorch eager for T2.4/T3.1), and every measurement reported here comes from my own runs on the machine above.
 
 
-## Part A: Compiler-Generated Versus Library-Dispatched Kernels [50 marks]
+## Part A: Compiler-Generated Versus Library-Dispatched Kernels
 
-### Task 1: Model Export and Graph Inspection [8 marks]
+### Task 1: Model Export and Graph Inspection
 
 #### [T1.1]
 
@@ -124,7 +124,7 @@ bypasses attention) → `aten.layer_norm` (ln_2) → `GPT2MLP_mlp` → `aten.add
   dominate, the LM head being the largest kernel; softmax/layer-norm/GELU are cheap in FLOPs but memory-bound.
 
 
-### Task 2: Compiling With TVM [20 marks]
+### Task 2: Compiling With TVM
 
 #### [T2.1]
 
@@ -312,7 +312,7 @@ reshapes) is half of GPT-2's kernel time — the FLOP model under-predicts memor
 regime Part B studies.
 
 
-### Task 3: Converting and Running With LiteRT [14 marks]
+### Task 3: Converting and Running With LiteRT
 
 #### [T3.1]
 
@@ -456,7 +456,7 @@ dynamic-range INT8 is a good trade for the convolutional classifier and a visibl
 model, even though both files are ~4× smaller.
 
 
-### Task 4: Comparing the Two Stacks [8 marks]
+### Task 4: Comparing the Two Stacks
 
 #### [T4.1]
 
@@ -510,9 +510,9 @@ model, even though both files are ~4× smaller.
   kernel while splitting the graph into extra partitions with boundary copies.
 
 
-## Part B: Inside an LLM Runtime With llama.cpp [50 marks]
+## Part B: Inside an LLM Runtime With llama.cpp
 
-### Task 5: GGUF and Block Quantization [12 marks]
+### Task 5: GGUF and Block Quantization
 
 #### [T5.1]
 
@@ -629,7 +629,7 @@ treated as the output tensor → **Q6_K** in Q4_0 and Q4_K_M; Q4_K_M bumps `ffn_
 With these rules our predictions match the actual sizes exactly.
 
 
-### Task 6: The ggml Graph [6 marks]
+### Task 6: The ggml Graph
 
 #### [T6.1]
 
@@ -647,7 +647,7 @@ Relax), `NORM`, `SET_ROWS` (direct KV-cache write), and dequantization fused int
 (strided tensors) whereas TVM materialises reshape/transpose kernels.
 
 
-### Task 7: Roofline Analysis of Prefill and Decode [15 marks]
+### Task 7: Roofline Analysis of Prefill and Decode
 
 #### [T7.1]
 
@@ -744,7 +744,7 @@ of magnitude to the right and is **compute-bound**.
   token cannot fit in any cache, which is why it never exceeds its DRAM bound.
 
 
-### Task 8: Accuracy, Size, and Speed [9 marks]
+### Task 8: Accuracy, Size, and Speed
 
 #### [T8.1]
 
@@ -800,7 +800,7 @@ weights' natural noise (little to gain), at 2–3 bits it is comparable to the w
 with large/outlier activations) keep their precision removes a large share of the output error.
 
 
-### Task 9: Deploying Under a Budget [8 marks]
+### Task 9: Deploying Under a Budget
 
 #### [T9]
 
