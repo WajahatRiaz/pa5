@@ -1,7 +1,7 @@
 # AI624 Assignment 5: Results
 
 **Name:** Wajahat Riaz
-**Student ID:** ⟨fill in your student ID⟩
+**Student ID:** 25060008
 **Date:** 8 December 2026
 
 > All numbers in this report are from my own runs on the machine described below. Every measurement is reproducible
