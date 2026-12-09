@@ -705,7 +705,9 @@ of magnitude to the right and is **compute-bound**.
 | gpt2_Q4_0 | 1 | 1523 ± 7 | 249.9 ± 8.8 | 299.15 | 84 % |
 | gpt2_Q4_0 | 2 | 2855 ± 57 | 451.0 ± 5.3 | 597.55 | 75 % |
 
-Plots: `figures/T7_2_roofline_plots.png` (predicted vs measured decode; pp512 and tg128 vs bits per weight).
+![Roofline: predicted vs measured decode; prefill and decode vs bits per weight](figures/T7_2_roofline_plots.png)
+
+*Figure 4 — predicted vs measured decode speed (left) and pp512 / tg128 against bits per weight (right).*
 
 #### [T7.3]
 
@@ -757,7 +759,9 @@ Plots: `figures/T7_2_roofline_plots.png` (predicted vs measured decode; pp512 an
 | Q3_K_M | 10.288 ± 0.273 | 924 | 14.46 |
 | Q2_K | 15.255 ± 0.411 | 753 | 17.77 |
 
-Plots: `figures/T8_1_pareto.png`.
+![Pareto: perplexity vs file size and vs decode speed](figures/T8_1_pareto.png)
+
+*Figure 5 — WikiText-2 perplexity against file size (left) and against decode speed tg128 at 2 threads (right).*
 
 **Pareto-optimal on size: all six**, because perplexity rises monotonically as the file shrinks — there is no format
 here that is both smaller and more accurate than another. **Pareto-optimal on speed: F16, Q8_0 and Q2_K only.**
