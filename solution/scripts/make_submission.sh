@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Collect the LMS submission ZIP from this repository only (no ~/ai624/work).
-# Layout is documented in SUBMISSION.md at the repo root.
+# Collect an optional LMS submission ZIP from this repository only (no ~/ai624/work).
 #
 #   bash solution/scripts/make_submission.sh [output.zip]
 set -euo pipefail
@@ -14,7 +13,7 @@ trap 'rm -rf "$STAGE"' EXIT
 D="$STAGE/AI624_PA5"
 mkdir -p "$D"
 
-cp "$REPO/README.md" "$REPO/SUBMISSION.md" "$D/"
+cp "$REPO/README.md" "$D/"
 cp "$REPO/solution/results.md" "$REPO/solution/results.pdf" "$D/"
 
 mkdir -p "$D/notebooks"

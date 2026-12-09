@@ -20,7 +20,6 @@ report; everything else in this repository exists to reproduce it.
 | `solution/scripts/` | Environment setup, the llama.cpp build, every Part B shell command, the notebook runner. |
 | `solution/requirements_*.txt` | Pinned dependencies, one file per session. |
 | `artifacts/` | Figures, IR and generated-code dumps, profiler outputs, benchmark logs, `tables/`, `results/`, `env_*.txt`, `verification_*.json`. |
-| `SUBMISSION.md` | How the optional LMS package is laid out if you build it with `bash solution/scripts/make_submission.sh` (not committed; download this repo instead). |
 | `docs/LabManual_Codebase/` | The assignment PDF, the setup guide, and the course tutorial notebook. |
 
 Model files are **not** committed: every `.gguf`, `.tflite`, `.pt2` and compiled library is rebuilt locally by the
