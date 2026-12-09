@@ -19,10 +19,13 @@ cd "$HERE"
 python3 build_notebook.py
 
 for s in "${sessions[@]}"; do
-  echo "=== executing notebook for session $s"
+  echo "=== executing notebook for session $s ($(date -u +%H:%M:%S))"
+  # Tuning / perplexity / bench reuse records and logs under AI624_WORK when present.
   AI624_SESSION="$s" "$JUP" nbconvert \
     --to notebook --execute \
     --ExecutePreprocessor.kernel_name="ai624-$s" \
     --ExecutePreprocessor.timeout=-1 \
+    --ExecutePreprocessor.startup_timeout=120 \
     --output "pa5_$s.ipynb" PA5_Solution.ipynb
+  echo "=== wrote pa5_$s.ipynb ($(date -u +%H:%M:%S))"
 done

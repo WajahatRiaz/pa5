@@ -1,0 +1,38 @@
+{
+  "nodes_total": 396,
+  "block0_hist": {
+    "NORM": 2,
+    "MUL": 2,
+    "ADD": 8,
+    "MUL_MAT": 4,
+    "VIEW": 8,
+    "SET_ROWS": 2,
+    "PERMUTE": 3,
+    "FLASH_ATTN_EXT": 1,
+    "RESHAPE": 1,
+    "GELU": 1
+  },
+  "block0_compute": {
+    "NORM": 2,
+    "MUL": 2,
+    "ADD": 8,
+    "MUL_MAT": 4,
+    "SET_ROWS": 2,
+    "FLASH_ATTN_EXT": 1,
+    "GELU": 1
+  },
+  "prologue": [
+    "GET_ROWS",
+    "GET_ROWS",
+    "DUP",
+    "SET_ROWS",
+    "GET_ROWS",
+    "ADD"
+  ],
+  "head": [
+    "NORM",
+    "MUL",
+    "ADD",
+    "MUL_MAT"
+  ]
+}

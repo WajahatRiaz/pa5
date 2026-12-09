@@ -1,0 +1,26 @@
+{
+  "C1 environment report": {
+    "pass": true,
+    "detail": "local, 4 vCPUs, GPU present: False"
+  },
+  "C2 evaluation data": {
+    "pass": true,
+    "detail": "images (200, 3, 224, 224), windows (50, 128)"
+  },
+  "C3 ResNet-18 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "C4 GPT-2 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "T3.1 ResNet-18 LiteRT correctness": {
+    "pass": true,
+    "detail": "{'max_abs_logit_err': 1.9788742065429688e-05, 'top1_agreement': 1.0}"
+  },
+  "T3.1 GPT-2 LiteRT correctness": {
+    "pass": true,
+    "detail": "{'max_abs_logit_err': 0.002410888671875, 'argmax_agreement': 1.0}"
+  }
+}

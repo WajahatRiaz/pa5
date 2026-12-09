@@ -1,0 +1,32 @@
+norm-0                       NORM             {768, 5, 1, 1}
+norm_w-0                     MUL              {768, 5, 1, 1}
+attn_norm-0                  ADD              {768, 5, 1, 1}
+wqkv-0                       MUL_MAT          {2304, 5, 1, 1}
+wqkv_b-0                     ADD              {2304, 5, 1, 1}
+Qcur-0                       VIEW             {64, 12, 5, 1}
+Vcur-0                       VIEW             {64, 12, 5, 1}
+Kcur-0                       VIEW             {64, 12, 5, 1}
+Kcur-0 (view)                VIEW             {768, 5, 1, 1}
+cache_k_l0 (view)            SET_ROWS         {768, 1024, 1, 1}
+Vcur-0 (view)                VIEW             {768, 5, 1, 1}
+cache_v_l0 (view)            SET_ROWS         {768, 1024, 1, 1}
+Qcur-0 (view)                VIEW             {64, 12, 5, 1}
+Qcur-0 (view) (permuted)     PERMUTE          {64, 5, 12, 1}
+cache_k_l0 (view)            VIEW             {64, 12, 256, 1}
+cache_k_l0 (view) (permuted) PERMUTE          {64, 256, 12, 1}
+cache_v_l0 (view)            VIEW             {64, 12, 256, 1}
+cache_v_l0 (view) (permuted) PERMUTE          {64, 256, 12, 1}
+node_24                      FLASH_ATTN_EXT   {64, 12, 5, 1}
+kqv_out-0                    RESHAPE          {768, 5, 1, 1}
+node_26                      MUL_MAT          {768, 5, 1, 1}
+node_27                      ADD              {768, 5, 1, 1}
+ffn_inp-0                    ADD              {768, 5, 1, 1}
+norm-0                       NORM             {768, 5, 1, 1}
+norm_w-0                     MUL              {768, 5, 1, 1}
+ffn_norm-0                   ADD              {768, 5, 1, 1}
+ffn_up-0                     MUL_MAT          {3072, 5, 1, 1}
+ffn_up_b-0                   ADD              {3072, 5, 1, 1}
+ffn_gelu-0                   GELU             {3072, 5, 1, 1}
+ffn_down-0                   MUL_MAT          {768, 5, 1, 1}
+ffn_out-0                    ADD              {768, 5, 1, 1}
+l_out-0                      ADD              {768, 5, 1, 1}

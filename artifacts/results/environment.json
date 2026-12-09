@@ -1,0 +1,12 @@
+{
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "vcpus": 4,
+  "caches": {
+    "L1d": "192 KiB (4 instances)",
+    "L1i": "128 KiB (4 instances)",
+    "L2": "8 MiB (4 instances)",
+    "L3": "320 MiB (1 instance)"
+  },
+  "python": "3.12.3",
+  "session": "llamacpp"
+}

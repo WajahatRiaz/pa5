@@ -1,0 +1,14 @@
+{
+  "C1 environment report": {
+    "pass": true,
+    "detail": "local, 4 vCPUs, GPU present: False"
+  },
+  "C2 evaluation data": {
+    "pass": true,
+    "detail": "windows (50, 128), text files present"
+  },
+  "T5.2 dequantizer agrees with reference": {
+    "pass": true,
+    "detail": "{'Q8_0': 0.0, 'Q4_0': 0.0}"
+  }
+}

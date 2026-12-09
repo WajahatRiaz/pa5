@@ -1,0 +1,865 @@
+{
+  "versions": {
+    "ai-edge-litert": "2.2.0",
+    "litert-torch": "0.9.4",
+    "ai-edge-quantizer": "0.9.0"
+  },
+  "T3_1": {
+    "convert": {
+      "gpt2": {
+        "seconds": 21.34437268700094,
+        "MB": 495.22614,
+        "stages": []
+      },
+      "resnet18": {
+        "seconds": 3.986567556999944,
+        "MB": 46.77672,
+        "stages": []
+      }
+    },
+    "verify": {
+      "resnet18": {
+        "max_abs_logit_err": 1.9788742065429688e-05,
+        "top1_agreement": 1.0
+      },
+      "gpt2": {
+        "max_abs_logit_err": 0.002410888671875,
+        "argmax_agreement": 1.0
+      }
+    },
+    "hist": {
+      "resnet18": {
+        "CONV_2D": 20,
+        "ADD": 8,
+        "PAD": 4,
+        "TRANSPOSE": 1,
+        "PADV2": 1,
+        "MAX_POOL_2D": 1,
+        "SUM": 1,
+        "FULLY_CONNECTED": 1
+      },
+      "gpt2": {
+        "RESHAPE": 185,
+        "ADD": 88,
+        "MUL": 63,
+        "MEAN": 50,
+        "FULLY_CONNECTED": 49,
+        "TRANSPOSE": 48,
+        "SLICE": 36,
+        "SQUARED_DIFFERENCE": 25,
+        "RSQRT": 25,
+        "SUB": 25,
+        "BATCH_MATMUL": 24,
+        "SOFTMAX": 12,
+        "GELU": 12,
+        "CAST": 1,
+        "EMBEDDING_LOOKUP": 1,
+        "SELECT_V2": 1
+      }
+    }
+  },
+  "T3_1_examples": {
+    "fused": [
+      [
+        "resnet18",
+        2,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "VALID",
+          "stride": [
+            2,
+            2
+          ]
+        }
+      ],
+      [
+        "resnet18",
+        5,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "SAME",
+          "stride": [
+            1,
+            1
+          ]
+        }
+      ],
+      [
+        "resnet18",
+        7,
+        "ADD",
+        {
+          "fused_activation": "RELU"
+        }
+      ],
+      [
+        "resnet18",
+        8,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "SAME",
+          "stride": [
+            1,
+            1
+          ]
+        }
+      ],
+      [
+        "resnet18",
+        10,
+        "ADD",
+        {
+          "fused_activation": "RELU"
+        }
+      ],
+      [
+        "resnet18",
+        12,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "VALID",
+          "stride": [
+            2,
+            2
+          ]
+        }
+      ],
+      [
+        "resnet18",
+        15,
+        "ADD",
+        {
+          "fused_activation": "RELU"
+        }
+      ],
+      [
+        "resnet18",
+        16,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "SAME",
+          "stride": [
+            1,
+            1
+          ]
+        }
+      ],
+      [
+        "resnet18",
+        18,
+        "ADD",
+        {
+          "fused_activation": "RELU"
+        }
+      ],
+      [
+        "resnet18",
+        20,
+        "CONV_2D",
+        {
+          "fused_activation": "RELU",
+          "padding": "VALID",
+          "stride": [
+            2,
+            2
+          ]
+        }
+      ]
+    ],
+    "pads": [
+      [
+        1,
+        "PAD",
+        {},
+        [
+          [
+            "1",
+            "224",
+            "224",
+            "3"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "230",
+            "230",
+            "3"
+          ]
+        ]
+      ],
+      [
+        3,
+        "PADV2",
+        {},
+        [
+          [
+            "1",
+            "112",
+            "112",
+            "64"
+          ],
+          [
+            "4",
+            "2"
+          ],
+          []
+        ],
+        [
+          [
+            "1",
+            "114",
+            "114",
+            "64"
+          ]
+        ]
+      ],
+      [
+        11,
+        "PAD",
+        {},
+        [
+          [
+            "1",
+            "56",
+            "56",
+            "64"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "58",
+            "58",
+            "64"
+          ]
+        ]
+      ],
+      [
+        19,
+        "PAD",
+        {},
+        [
+          [
+            "1",
+            "28",
+            "28",
+            "128"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "30",
+            "30",
+            "128"
+          ]
+        ]
+      ],
+      [
+        27,
+        "PAD",
+        {},
+        [
+          [
+            "1",
+            "14",
+            "14",
+            "256"
+          ],
+          [
+            "4",
+            "2"
+          ]
+        ],
+        [
+          [
+            "1",
+            "16",
+            "16",
+            "256"
+          ]
+        ]
+      ]
+    ],
+    "transposes": [
+      [
+        "gpt2",
+        24,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        26,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        27,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "64",
+            "128"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        38,
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        76,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        78,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        79,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "64",
+            "128"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        90,
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        128,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ],
+      [
+        "gpt2",
+        130,
+        [
+          [
+            "1",
+            "128",
+            "12",
+            "64"
+          ],
+          [
+            "4"
+          ]
+        ],
+        [
+          [
+            "1",
+            "12",
+            "128",
+            "64"
+          ]
+        ]
+      ]
+    ]
+  },
+  "T3_1_per_block_gpt2": {
+    "FULLY_CONNECTED": 4,
+    "SLICE": 3,
+    "RESHAPE": 15,
+    "TRANSPOSE": 4,
+    "BATCH_MATMUL": 2,
+    "MUL": 5,
+    "ADD": 7,
+    "SOFTMAX": 1,
+    "MEAN": 4,
+    "SQUARED_DIFFERENCE": 2,
+    "RSQRT": 2,
+    "SUB": 2,
+    "GELU": 1
+  },
+  "T3_2": {
+    "resnet18": {
+      "xnnpack_ms": 13.124812000569364,
+      "builtin_ms": 61.397825498715974,
+      "delegate_log": [],
+      "bm_xnnpack": {
+        "delegation": "Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 2 delegate kernels.",
+        "partitions": 2,
+        "nodes_executed": 2,
+        "avg_us": 14735.8,
+        "by_node_type": [
+          [
+            "Convolution (NHWC, F32) IGEMM",
+            19,
+            14.12,
+            96.159
+          ],
+          [
+            "PADV2",
+            1,
+            0.296,
+            2.016
+          ],
+          [
+            "Max Pooling (NHWC, F32)",
+            1,
+            0.08,
+            0.545
+          ],
+          [
+            "Unary Elementwise (NC)",
+            8,
+            0.061,
+            0.415
+          ],
+          [
+            "Transpose (ND, X32) Transpose",
+            1,
+            0.052,
+            0.354
+          ],
+          [
+            "Binary Elementwise (ND)",
+            8,
+            0.042,
+            0.286
+          ],
+          [
+            "Fully Connected (NC, F32) GEMM",
+            1,
+            0.029,
+            0.197
+          ],
+          [
+            "Sum (ND) Mean",
+            1,
+            0.004,
+            0.027
+          ]
+        ]
+      },
+      "bm_builtin": {
+        "delegation": null,
+        "partitions": null,
+        "nodes_executed": 1,
+        "avg_us": 22205.5,
+        "by_node_type": [
+          [
+            "CONV_2D",
+            20,
+            21.065,
+            94.986
+          ],
+          [
+            "MAX_POOL_2D",
+            1,
+            0.345,
+            1.556
+          ],
+          [
+            "PADV2",
+            1,
+            0.207,
+            0.933
+          ],
+          [
+            "TRANSPOSE",
+            1,
+            0.173,
+            0.78
+          ],
+          [
+            "ADD",
+            8,
+            0.162,
+            0.73
+          ],
+          [
+            "FULLY_CONNECTED",
+            1,
+            0.14,
+            0.631
+          ],
+          [
+            "PAD",
+            4,
+            0.082,
+            0.37
+          ],
+          [
+            "SUM",
+            1,
+            0.003,
+            0.014
+          ]
+        ]
+      }
+    },
+    "gpt2": {
+      "xnnpack_ms": 146.12481499989372,
+      "builtin_ms": 1053.892325500783,
+      "delegate_log": [],
+      "bm_xnnpack": {
+        "delegation": "Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 13 delegate kernels.",
+        "partitions": 13,
+        "nodes_executed": 2,
+        "avg_us": 146983.0,
+        "by_node_type": [
+          [
+            "Fully Connected (NC, F32) GEMM",
+            5,
+            136.277,
+            93.022
+          ],
+          [
+            "GELU",
+            12,
+            5.195,
+            3.546
+          ],
+          [
+            "Batch Matrix Multiply (NC, F32) GEMM",
+            2,
+            1.82,
+            1.242
+          ],
+          [
+            "Binary Elementwise (ND)",
+            18,
+            1.281,
+            0.874
+          ],
+          [
+            "Slice (ND, X32)",
+            3,
+            0.666,
+            0.455
+          ],
+          [
+            "Transpose (ND, X32) Transpose",
+            4,
+            0.647,
+            0.442
+          ],
+          [
+            "Softmax (NC, F32)",
+            1,
+            0.362,
+            0.247
+          ],
+          [
+            "Mean (ND) Mean",
+            4,
+            0.136,
+            0.093
+          ],
+          [
+            "Copy (NC, X32)",
+            16,
+            0.053,
+            0.036
+          ],
+          [
+            "EMBEDDING_LOOKUP",
+            1,
+            0.042,
+            0.029
+          ]
+        ]
+      },
+      "bm_builtin": {
+        "delegation": null,
+        "partitions": null,
+        "nodes_executed": 1,
+        "avg_us": 249217.0,
+        "by_node_type": [
+          [
+            "FULLY_CONNECTED",
+            49,
+            141.247,
+            56.751
+          ],
+          [
+            "BATCH_MATMUL",
+            24,
+            89.055,
+            35.781
+          ],
+          [
+            "GELU",
+            12,
+            5.223,
+            2.099
+          ],
+          [
+            "SQUARED_DIFFERENCE",
+            25,
+            3.917,
+            1.574
+          ],
+          [
+            "SOFTMAX",
+            12,
+            3.801,
+            1.527
+          ],
+          [
+            "TRANSPOSE",
+            48,
+            2.28,
+            0.916
+          ],
+          [
+            "ADD",
+            88,
+            1.301,
+            0.523
+          ],
+          [
+            "SLICE",
+            36,
+            0.932,
+            0.374
+          ],
+          [
+            "MUL",
+            63,
+            0.742,
+            0.298
+          ],
+          [
+            "MEAN",
+            50,
+            0.331,
+            0.133
+          ]
+        ]
+      }
+    }
+  },
+  "T3_3": {
+    "resnet18": {
+      "quantize_s": 0.1392541449986311,
+      "fp32": {
+        "MB": 46.77672,
+        "ms": 13.16949349893548
+      },
+      "int8": {
+        "MB": 11.810208,
+        "ms": 3.3327755008940585
+      },
+      "top1_agree_int8_vs_fp32": 0.985,
+      "int8_ops": {
+        "CONV_2D": 20,
+        "ADD": 8,
+        "PAD": 4,
+        "TRANSPOSE": 1,
+        "PADV2": 1,
+        "MAX_POOL_2D": 1,
+        "SUM": 1,
+        "FULLY_CONNECTED": 1
+      }
+    },
+    "gpt2": {
+      "quantize_s": 1.2661359400008223,
+      "fp32": {
+        "MB": 495.22614,
+        "ms": 147.8155135000634,
+        "ppl": 64.77205161982425
+      },
+      "int8": {
+        "MB": 126.225728,
+        "ms": 18.23938300003647,
+        "ppl": 100.22429372710943
+      },
+      "int8_ops": {
+        "RESHAPE": 185,
+        "ADD": 88,
+        "MUL": 63,
+        "MEAN": 50,
+        "FULLY_CONNECTED": 49,
+        "TRANSPOSE": 48,
+        "SLICE": 36,
+        "SQUARED_DIFFERENCE": 25,
+        "RSQRT": 25,
+        "SUB": 25,
+        "BATCH_MATMUL": 24,
+        "SOFTMAX": 12,
+        "GELU": 12,
+        "CAST": 1,
+        "EMBEDDING_LOOKUP": 1,
+        "SELECT_V2": 1
+      }
+    }
+  }
+}

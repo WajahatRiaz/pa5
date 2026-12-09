@@ -114,8 +114,13 @@ if SESSION == 'llamacpp':
 # %%
 if SESSION == 'llamacpp':
     def llama_bench(model, args):
-        out = sh('{}/llama-bench -m {} {} -o json'.format(BIN, model, args), quiet=True, check=False)
-        (WORK / 'logs' / 'llama_bench_{}_{}.json'.format(pathlib.Path(model).stem, re.sub(r'\W+', '_', args))).write_text(out)
+        log = WORK / 'logs' / 'llama_bench_{}_{}.json'.format(pathlib.Path(model).stem, re.sub(r'\W+', '_', args))
+        if log.exists() and log.stat().st_size > 10:
+            out = log.read_text()
+            print('reusing', log.name)
+        else:
+            out = sh('{}/llama-bench -m {} {} -o json'.format(BIN, model, args), quiet=True, check=False)
+            log.write_text(out)
         j = json.loads(out[out.find('['):out.rfind(']') + 1])
         return [{'test': 'pp{}'.format(e['n_prompt']) if e['n_gen'] == 0 else 'tg{}'.format(e['n_gen']),
                  'threads': e['n_threads'], 'depth': e.get('n_depth', 0), 'tps': e['avg_ts'], 'sd': e['stddev_ts'],
@@ -137,6 +142,12 @@ if SESSION == 'llamacpp':
                                   'pred_tps_1t': decode_bound_tps(BW[1]['best_GBs'], bpt),
                                   'pred_tps_2t': decode_bound_tps(BW[2]['best_GBs'], bpt)}
         save_result('task7', {'measured': MEAS, 'predictions': PRED})
+    elif (WORK / 'results' / 'task7.json').exists():
+        # Notebook re-run after a completed sweep: restore measurements so later cells still have outputs.
+        prev = json.loads((WORK / 'results' / 'task7.json').read_text())
+        MEAS = prev.get('measured', {})
+        PRED.update(prev.get('predictions', {}))
+        print('loaded {} measured configs from results/task7.json'.format(len(MEAS)))
     rows = []
     for k, ms in MEAS.items():
         for m in ms:

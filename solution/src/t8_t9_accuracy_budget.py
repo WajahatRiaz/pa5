@@ -8,10 +8,18 @@
 # %%
 if SESSION == 'llamacpp':
     def perplexity(model, extra=''):
+        tag = '{}_{}'.format(pathlib.Path(model).stem, re.sub(r'\W+', '_', extra))
+        log = WORK / 'logs' / 'ppl_{}.txt'.format(tag)
+        # Reuse a previous llama-perplexity log when present (notebook re-runs after a full sweep).
+        if log.exists():
+            out = log.read_text()
+            m = re.search(r'Final estimate: PPL = ([\d.]+) \+/- ([\d.]+)', out)
+            if m:
+                print('reusing {} (PPL = {} ± {})'.format(log.name, m.group(1), m.group(2)))
+                return (float(m.group(1)), float(m.group(2)))
         out = sh('{}/llama-perplexity -m {} -f {} -c 512 --chunks 40 -t {} {}'.format(BIN, model, WIKI_RAW, NPROC, extra),
                  quiet=True, check=False)
-        tag = '{}_{}'.format(pathlib.Path(model).stem, re.sub(r'\W+', '_', extra))
-        (WORK / 'logs' / 'ppl_{}.txt'.format(tag)).write_text(out)
+        log.write_text(out)
         m = re.search(r'Final estimate: PPL = ([\d.]+) \+/- ([\d.]+)', out)
         return (float(m.group(1)), float(m.group(2))) if m else (float('nan'), float('nan'))
 
@@ -151,22 +159,35 @@ if SESSION == 'llamacpp':
         return (int(m.group(1)) * 1024 if m else None), out
 
     MEASURED = []
-    for (name, key, kt, vt, ub, rp), calc in zip(CANDIDATES, CALC):
-        flags = '-ctk {} -ctv {} -fa on -ub {} --repack {}'.format(kt, vt, ub, rp)
-        rss, out = peak_rss('{}/llama-bench -m {} -p 0 -n 64 -d 2048 -r 3 -t 2 {} -o json'.format(BIN, QF[key], flags))
-        (WORK / 'logs' / 'T9_{}.txt'.format(re.sub(r'\W+', '_', name))).write_text(out)
-        j = json.loads(out[out.find('['):out.rfind(']') + 1])
-        tg = j[0]['avg_ts']
-        if RUN_PERPLEXITY:
-            same_as_t8 = (kt, vt) == ('f16', 'f16') and key in PPL
-            ppl = PPL[key] if same_as_t8 else perplexity(QF[key], '-ctk {} -ctv {} -fa on'.format(kt, vt))
-        else:
-            ppl = (float('nan'), float('nan'))
-        ok = rss <= GB and tg >= 8
-        MEASURED.append([name, calc[4], rss / 1e6, 100 * (rss - calc[4] * 1e6) / rss, tg, ppl[0], 'yes' if ok else 'no'])
-        print(MEASURED[-1])
-    save_table('T9_measured', ['candidate', 'calculated (MB)', 'measured peak RSS (MB)', 'calc error (%)',
-                               'decode tg64 @ d2048, 2 thr (tok/s)', 'WikiText-2 PPL', 'meets all constraints'], MEASURED)
+    if (WORK / 'tables' / 'T9_measured.md').exists() and (WORK / 'results' / 'task9.json').exists():
+        prev = json.loads((WORK / 'results' / 'task9.json').read_text())['measured']
+        MEASURED = prev
+        for row in MEASURED:
+            print(row)
+        print('loaded {} T9 candidates from results/task9.json'.format(len(MEASURED)))
+    else:
+        for (name, key, kt, vt, ub, rp), calc in zip(CANDIDATES, CALC):
+            flags = '-ctk {} -ctv {} -fa on -ub {} --repack {}'.format(kt, vt, ub, rp)
+            log = WORK / 'logs' / 'T9_{}.txt'.format(re.sub(r'\W+', '_', name))
+            if log.exists() and 'avg_ts' in log.read_text():
+                out = log.read_text(); print('reusing', log.name)
+                m = re.search(r'Maximum resident set size \(kbytes\): (\d+)', out)
+                rss = int(m.group(1)) * 1024 if m else None
+            else:
+                rss, out = peak_rss('{}/llama-bench -m {} -p 0 -n 64 -d 2048 -r 3 -t 2 {} -o json'.format(BIN, QF[key], flags))
+                log.write_text(out)
+            j = json.loads(out[out.find('['):out.rfind(']') + 1])
+            tg = j[0]['avg_ts']
+            if RUN_PERPLEXITY:
+                same_as_t8 = (kt, vt) == ('f16', 'f16') and key in PPL
+                ppl = PPL[key] if same_as_t8 else perplexity(QF[key], '-ctk {} -ctv {} -fa on'.format(kt, vt))
+            else:
+                ppl = (float('nan'), float('nan'))
+            ok = rss <= GB and tg >= 8
+            MEASURED.append([name, calc[4], rss / 1e6, 100 * (rss - calc[4] * 1e6) / rss, tg, ppl[0], 'yes' if ok else 'no'])
+            print(MEASURED[-1])
+        save_table('T9_measured', ['candidate', 'calculated (MB)', 'measured peak RSS (MB)', 'calc error (%)',
+                                   'decode tg64 @ d2048, 2 thr (tok/s)', 'WikiText-2 PPL', 'meets all constraints'], MEASURED)
     feasible = [r for r in MEASURED if r[-1] == 'yes' and r[5] == r[5]]
     if feasible:
         best = min(feasible, key=lambda r: r[5])

@@ -1,0 +1,26 @@
+{
+  "C1 environment report": {
+    "pass": true,
+    "detail": "local, 4 vCPUs, GPU present: False"
+  },
+  "C2 evaluation data": {
+    "pass": true,
+    "detail": "images (200, 3, 224, 224), windows (50, 128)"
+  },
+  "C3 ResNet-18 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "C4 GPT-2 export": {
+    "pass": true,
+    "detail": "max abs diff 0.00e+00"
+  },
+  "T2.4 ResNet-18 correctness": {
+    "pass": true,
+    "detail": "{'build': 'tuned', 'max_abs_logit_err': 2.6702880859375e-05, 'top1_agreement': 1.0, 'tvm_ms': 30.122439499791653, 'torch_ms': 16.71453200015094, 'compile_s': 6.070727468999394, 'top5': [('fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2', 3.6178476500936085, 2, 13.603774613507642), ('fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4', 3.39860790018065, 1, 12.779392706751427), ('fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4', 3.3627498500209185, 2, 12.644559822774065), ('fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1', 2.585527399514831, 2, 9.722060020724815), ('fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2', 2.1829581500242057, 1, 8.208325373480148)], 'conv_matmul_fraction': 0.9502175469776916, 'kernel_total_ms': 26.59443979982825}"
+  },
+  "T2.4 GPT-2 correctness": {
+    "pass": true,
+    "detail": "{'build': 'tuned', 'max_abs_logit_err': 0.0012359619140625, 'argmax_agreement': 1.0, 'timing_runs': (10, 20), 'tvm_ms': 560.7281290003812, 'torch_ms': 105.69728100017528, 'compile_s': 1.7298235519992886, 'top5': [('transpose3', 206.25249845006692, 1, 35.382423510141564), ('matmul6', 124.21720214988454, 1, 21.30934503455784), ('fused_matmul4_add5', 83.82210630097688, 12, 14.379604062693513), ('fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13', 56.07387385061884, 12, 9.619420697185763), ('fused_matmul5_add4', 50.39145825021478, 12, 8.644607607186725)], 'conv_matmul_fraction': 0.5230408924911859, 'kernel_total_ms': 582.9236044019126}"
+  }
+}

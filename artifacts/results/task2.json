@@ -1,0 +1,878 @@
+{
+  "target": "{\"kind\":\"llvm\",\"tag\":\"\",\"keys\":[\"cpu\"],\"num-cores\":2,\"mcpu\":\"emeraldrapids\"}",
+  "simd_features": [
+    "avx",
+    "avx2",
+    "avx512bf16",
+    "avx512bitalg",
+    "avx512bw",
+    "avx512cd",
+    "avx512dq",
+    "avx512f",
+    "avx512fp16",
+    "avx512ifma",
+    "avx512vbmi",
+    "avx512vbmi2",
+    "avx512vl",
+    "avx512vnni",
+    "avx512vpopcntdq",
+    "avxvnni",
+    "fma",
+    "sse",
+    "sse2",
+    "sse3",
+    "sse4.1",
+    "sse4.2"
+  ],
+  "T2_1": {
+    "ResNet-18": {
+      "relax_ops_main": 72,
+      "relax_hist": {
+        "R.nn.conv2d": 20,
+        "R.nn.batch_norm": 20,
+        "R.nn.relu": 17,
+        "R.add": 9,
+        "R.nn.max_pool2d": 1,
+        "R.zeros_like": 1,
+        "R.mean": 1,
+        "R.reshape": 1,
+        "R.permute_dims": 1,
+        "R.matmul": 1
+      },
+      "relax_ops_one_block": 7,
+      "block_hist": {
+        "R.nn.conv2d": 2,
+        "R.nn.batch_norm": 2,
+        "R.nn.relu": 2,
+        "R.add": 1
+      },
+      "aten_core_nodes": 91,
+      "aten_core_compute": 70
+    },
+    "GPT-2": {
+      "relax_ops_main": 694,
+      "relax_hist": {
+        "R.reshape": 224,
+        "R.add": 112,
+        "R.matmul": 73,
+        "R.permute_dims": 61,
+        "R.multiply": 60,
+        "R.broadcast_to": 50,
+        "R.nn.layer_norm": 25,
+        "R.split": 12,
+        "R.nn.softmax": 12,
+        "R.power": 12,
+        "R.tanh": 12,
+        "R.expand_dims": 10,
+        "R.astype": 6,
+        "R.arange": 4,
+        "R.index_tensor": 4,
+        "R.strided_slice": 3,
+        "R.take": 2,
+        "R.subtract": 2,
+        "R.full": 2,
+        "R.bitwise_and": 2,
+        "R.concat": 1,
+        "R.not_equal": 1,
+        "R.cumsum": 1,
+        "R.less_equal": 1,
+        "R.equal": 1,
+        "R.where": 1
+      },
+      "relax_ops_one_block": 53,
+      "block_hist": {
+        "R.nn.layer_norm": 2,
+        "R.reshape": 18,
+        "R.matmul": 6,
+        "R.add": 9,
+        "R.split": 1,
+        "R.permute_dims": 5,
+        "R.broadcast_to": 4,
+        "R.multiply": 5,
+        "R.nn.softmax": 1,
+        "R.power": 1,
+        "R.tanh": 1
+      },
+      "aten_core_nodes": 763,
+      "aten_core_compute": 686
+    }
+  },
+  "T2_2_counts": {
+    "resnet18": [
+      [
+        "import",
+        {
+          "relax_ops": 72,
+          "call_tir": 0,
+          "fused_fn_calls": 0,
+          "primfuncs": 0
+        }
+      ],
+      [
+        "LegalizeOps",
+        {
+          "relax_ops": 0,
+          "call_tir": 72,
+          "fused_fn_calls": 0,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "AnnotateTIROpPattern",
+        {
+          "relax_ops": 0,
+          "call_tir": 72,
+          "fused_fn_calls": 0,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "FuseOps",
+        {
+          "relax_ops": 0,
+          "call_tir": 25,
+          "fused_fn_calls": 18,
+          "primfuncs": 32
+        }
+      ],
+      [
+        "FuseTIR",
+        {
+          "relax_ops": 0,
+          "call_tir": 42,
+          "fused_fn_calls": 0,
+          "primfuncs": 28
+        }
+      ],
+      [
+        "DeadCodeElimination",
+        {
+          "relax_ops": 0,
+          "call_tir": 42,
+          "fused_fn_calls": 0,
+          "primfuncs": 28
+        }
+      ]
+    ],
+    "gpt2": [
+      [
+        "import",
+        {
+          "relax_ops": 694,
+          "call_tir": 0,
+          "fused_fn_calls": 0,
+          "primfuncs": 0
+        }
+      ],
+      [
+        "LegalizeOps",
+        {
+          "relax_ops": 1,
+          "call_tir": 689,
+          "fused_fn_calls": 0,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "AnnotateTIROpPattern",
+        {
+          "relax_ops": 1,
+          "call_tir": 689,
+          "fused_fn_calls": 0,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "FuseOps",
+        {
+          "relax_ops": 1,
+          "call_tir": 96,
+          "fused_fn_calls": 178,
+          "primfuncs": 82
+        }
+      ],
+      [
+        "FuseTIR",
+        {
+          "relax_ops": 1,
+          "call_tir": 274,
+          "fused_fn_calls": 0,
+          "primfuncs": 39
+        }
+      ],
+      [
+        "DeadCodeElimination",
+        {
+          "relax_ops": 1,
+          "call_tir": 274,
+          "fused_fn_calls": 0,
+          "primfuncs": 39
+        }
+      ]
+    ]
+  },
+  "T2_2_per_block": {
+    "resnet18": {
+      "call_tir": 4,
+      "kernels": {
+        "conv2d": 2,
+        "fused_batch_norm1_relu": 1,
+        "fused_batch_norm1_add_relu": 1
+      }
+    },
+    "gpt2": {
+      "call_tir": 21,
+      "kernels": {
+        "layer_norm": 2,
+        "reshape": 3,
+        "fused_matmul_add": 1,
+        "fused_reshape4_split": 1,
+        "fused_reshape5_transpose_broadcast_to2_reshape": 2,
+        "fused_reshape5_transpose_transpose1_broadcast_to3_reshape": 1,
+        "matmul": 2,
+        "fused_reshape8_multiply_add": 1,
+        "fused_softmax_broadcast_to": 1,
+        "fused_reshape10_transpose2_reshape11_reshape": 1,
+        "fused_matmul3_add": 1,
+        "fused_reshape2_add": 2,
+        "fused_matmul4_add": 1,
+        "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape": 1,
+        "fused_matmul5_add": 1
+      }
+    }
+  },
+  "T2_2_groups": {
+    "resnet18": {
+      "fused_batch_norm_relu": [
+        "batch_norm",
+        "relu"
+      ],
+      "fused_batch_norm1_relu1": [
+        "batch_norm1",
+        "relu1"
+      ],
+      "fused_batch_norm1_add_relu1": [
+        "batch_norm1",
+        "add",
+        "relu1"
+      ],
+      "fused_batch_norm2_relu2": [
+        "batch_norm2",
+        "relu2"
+      ],
+      "fused_batch_norm2_batch_norm2_add1_relu2": [
+        "batch_norm2",
+        "batch_norm2",
+        "add1",
+        "relu2"
+      ],
+      "fused_batch_norm2_add1_relu2": [
+        "batch_norm2",
+        "add1",
+        "relu2"
+      ],
+      "fused_batch_norm3_relu3": [
+        "batch_norm3",
+        "relu3"
+      ],
+      "fused_batch_norm3_batch_norm3_add2_relu3": [
+        "batch_norm3",
+        "batch_norm3",
+        "add2",
+        "relu3"
+      ],
+      "fused_batch_norm3_add2_relu3": [
+        "batch_norm3",
+        "add2",
+        "relu3"
+      ],
+      "fused_batch_norm4_relu4": [
+        "batch_norm4",
+        "relu4"
+      ],
+      "fused_batch_norm4_batch_norm4_add3_relu4": [
+        "batch_norm4",
+        "batch_norm4",
+        "add3",
+        "relu4"
+      ],
+      "fused_batch_norm4_add3_relu4": [
+        "batch_norm4",
+        "add3",
+        "relu4"
+      ],
+      "fused_matmul_add4": [
+        "matmul",
+        "add4"
+      ]
+    },
+    "gpt2": {
+      "fused_reshape_cast_reshape1": [
+        "reshape",
+        "cast",
+        "reshape1"
+      ],
+      "fused_add_expand_dims": [
+        "add",
+        "expand_dims"
+      ],
+      "fused_cast_reshape1": [
+        "cast",
+        "reshape1"
+      ],
+      "fused_reshape2_reshape2_add1": [
+        "reshape2",
+        "reshape2",
+        "add1"
+      ],
+      "fused_strided_slice_subtract_concatenate_strided_slice1_strided_slice2_subtract1_not_equal_cast1": [
+        "strided_slice",
+        "subtract",
+        "concatenate",
+        "strided_slice1",
+        "strided_slice2",
+        "subtract1",
+        "not_equal",
+        "cast1"
+      ],
+      "fused_add_expand_dims_expand_dims4_expand_dims5": [
+        "add",
+        "expand_dims",
+        "expand_dims4",
+        "expand_dims5"
+      ],
+      "fused_add_expand_dims_expand_dims4_expand_dims6": [
+        "add",
+        "expand_dims",
+        "expand_dims4",
+        "expand_dims6"
+      ],
+      "fused_expand_dims1_expand_dims2_expand_dims3": [
+        "expand_dims1",
+        "expand_dims2",
+        "expand_dims3"
+      ],
+      "fused_full_less_equal_bitwise_and_cast3_cast4_equal_bitwise_and1_broadcast_to1_full1_where": [
+        "full",
+        "less_equal",
+        "bitwise_and",
+        "cast3",
+        "cast4",
+        "equal",
+        "bitwise_and1",
+        "broadcast_to1",
+        "full1",
+        "where"
+      ],
+      "fused_matmul_add2": [
+        "matmul",
+        "add2"
+      ],
+      "fused_reshape4_split": [
+        "reshape4",
+        "split"
+      ],
+      "fused_reshape5_transpose_broadcast_to2_reshape6": [
+        "reshape5",
+        "transpose",
+        "broadcast_to2",
+        "reshape6"
+      ],
+      "fused_reshape5_transpose_transpose1_broadcast_to3_reshape7": [
+        "reshape5",
+        "transpose",
+        "transpose1",
+        "broadcast_to3",
+        "reshape7"
+      ],
+      "fused_reshape8_multiply_add3": [
+        "reshape8",
+        "multiply",
+        "add3"
+      ],
+      "fused_softmax_broadcast_to4": [
+        "softmax",
+        "broadcast_to4"
+      ],
+      "fused_reshape10_transpose2_reshape11_reshape3": [
+        "reshape10",
+        "transpose2",
+        "reshape11",
+        "reshape3"
+      ],
+      "fused_matmul3_add4": [
+        "matmul3",
+        "add4"
+      ],
+      "fused_reshape2_add1": [
+        "reshape2",
+        "add1"
+      ],
+      "fused_matmul4_add5": [
+        "matmul4",
+        "add5"
+      ],
+      "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13": [
+        "reshape12",
+        "multiply1",
+        "power",
+        "multiply2",
+        "add6",
+        "multiply3",
+        "tir_tanh",
+        "add7",
+        "multiply4",
+        "reshape13"
+      ],
+      "fused_matmul5_add4": [
+        "matmul5",
+        "add4"
+      ],
+      "fused_reshape2_add11": [
+        "reshape2",
+        "add1"
+      ],
+      "fused_reshape14_reshape3": [
+        "reshape14",
+        "reshape3"
+      ]
+    }
+  },
+  "T2_2_patterns": {
+    "resnet18": {
+      "conv2d": "OutEWiseFusable",
+      "batch_norm": "Injective",
+      "relu": "ElemWise",
+      "max_pool2d": "OutEWiseFusable",
+      "zeros": "ElemWise",
+      "conv2d1": "OutEWiseFusable",
+      "batch_norm1": "Injective",
+      "relu1": "ElemWise",
+      "add": "ElemWise",
+      "conv2d2": "OutEWiseFusable",
+      "batch_norm2": "Injective",
+      "relu2": "ElemWise",
+      "conv2d3": "OutEWiseFusable",
+      "conv2d4": "OutEWiseFusable",
+      "add1": "ElemWise",
+      "conv2d5": "OutEWiseFusable",
+      "batch_norm3": "Injective",
+      "relu3": "ElemWise",
+      "conv2d6": "OutEWiseFusable",
+      "conv2d7": "OutEWiseFusable",
+      "add2": "ElemWise",
+      "conv2d8": "OutEWiseFusable",
+      "batch_norm4": "Injective",
+      "relu4": "ElemWise",
+      "conv2d9": "OutEWiseFusable",
+      "conv2d10": "OutEWiseFusable",
+      "add3": "ElemWise",
+      "mean": "OutEWiseFusable",
+      "reshape": "Injective",
+      "transpose": "Injective",
+      "matmul": "OutEWiseFusable",
+      "add4": "ElemWise"
+    },
+    "gpt2": {
+      "reshape": "Injective",
+      "cast": "ElemWise",
+      "reshape1": "Injective",
+      "take": "Opaque",
+      "reshape2": "Injective",
+      "add": "ElemWise",
+      "expand_dims": "Broadcast",
+      "take1": "Opaque",
+      "add1": "ElemWise",
+      "strided_slice": "ElemWise",
+      "subtract": "ElemWise",
+      "concatenate": "Injective",
+      "strided_slice1": "ElemWise",
+      "strided_slice2": "Injective",
+      "subtract1": "ElemWise",
+      "not_equal": "ElemWise",
+      "cast1": "ElemWise",
+      "cast2": "ElemWise",
+      "broadcast_to": "ElemWise",
+      "expand_dims1": "Broadcast",
+      "expand_dims2": "Broadcast",
+      "expand_dims3": "Broadcast",
+      "expand_dims4": "Broadcast",
+      "expand_dims5": "Broadcast",
+      "expand_dims6": "Broadcast",
+      "full": "ElemWise",
+      "index_tensor": "Opaque",
+      "index_tensor1": "Opaque",
+      "less_equal": "Broadcast",
+      "bitwise_and": "ElemWise",
+      "index_tensor2": "Opaque",
+      "index_tensor3": "Opaque",
+      "cast3": "ElemWise",
+      "cast4": "ElemWise",
+      "equal": "Broadcast",
+      "bitwise_and1": "ElemWise",
+      "broadcast_to1": "ElemWise",
+      "full1": "ElemWise",
+      "where": "ElemWise",
+      "layer_norm": "OutEWiseFusable",
+      "reshape3": "Injective",
+      "matmul": "OutEWiseFusable",
+      "add2": "ElemWise",
+      "reshape4": "Injective",
+      "split": "Injective",
+      "reshape5": "Injective",
+      "transpose": "Injective",
+      "transpose1": "Injective",
+      "broadcast_to2": "ElemWise",
+      "reshape6": "Injective",
+      "broadcast_to3": "ElemWise",
+      "reshape7": "Injective",
+      "matmul1": "OutEWiseFusable",
+      "reshape8": "Injective",
+      "multiply": "ElemWise",
+      "add3": "ElemWise",
+      "softmax": "OutEWiseFusable",
+      "broadcast_to4": "ElemWise",
+      "reshape9": "Injective",
+      "matmul2": "OutEWiseFusable",
+      "reshape10": "Injective",
+      "transpose2": "Injective",
+      "reshape11": "Injective",
+      "matmul3": "OutEWiseFusable",
+      "add4": "ElemWise",
+      "matmul4": "OutEWiseFusable",
+      "add5": "ElemWise",
+      "reshape12": "Injective",
+      "multiply1": "ElemWise",
+      "power": "ElemWise",
+      "multiply2": "ElemWise",
+      "add6": "ElemWise",
+      "multiply3": "ElemWise",
+      "tir_tanh": "ElemWise",
+      "add7": "ElemWise",
+      "multiply4": "ElemWise",
+      "reshape13": "Injective",
+      "matmul5": "OutEWiseFusable",
+      "reshape14": "Injective",
+      "transpose3": "Injective",
+      "matmul6": "OutEWiseFusable",
+      "reshape15": "Injective"
+    }
+  },
+  "T2_2_unfused": {
+    "resnet18": {
+      "conv2d": "OutEWiseFusable",
+      "max_pool2d": "OutEWiseFusable",
+      "conv2d1": "OutEWiseFusable",
+      "conv2d2": "OutEWiseFusable",
+      "conv2d3": "OutEWiseFusable",
+      "conv2d4": "OutEWiseFusable",
+      "conv2d5": "OutEWiseFusable",
+      "conv2d6": "OutEWiseFusable",
+      "conv2d7": "OutEWiseFusable",
+      "conv2d8": "OutEWiseFusable",
+      "conv2d9": "OutEWiseFusable",
+      "conv2d10": "OutEWiseFusable",
+      "mean": "OutEWiseFusable",
+      "reshape": "Injective",
+      "transpose": "Injective"
+    },
+    "gpt2": {
+      "take": "Opaque",
+      "take1": "Opaque",
+      "cast2": "ElemWise",
+      "broadcast_to": "ElemWise",
+      "index_tensor": "Opaque",
+      "index_tensor1": "Opaque",
+      "index_tensor2": "Opaque",
+      "index_tensor3": "Opaque",
+      "layer_norm": "OutEWiseFusable",
+      "reshape3": "Injective",
+      "matmul1": "OutEWiseFusable",
+      "reshape9": "Injective",
+      "matmul2": "OutEWiseFusable",
+      "transpose3": "Injective",
+      "matmul6": "OutEWiseFusable",
+      "reshape15": "Injective"
+    }
+  },
+  "tune_time_s": {
+    "resnet18": 711.393213328,
+    "gpt2": 287.95830046599986
+  },
+  "tune_budget": {
+    "resnet18": {
+      "tune_trials": 512,
+      "trials_per_task": 32,
+      "tune_ops": [
+        "conv2d",
+        "matmul"
+      ]
+    },
+    "gpt2": {
+      "tune_trials": 224,
+      "trials_per_task": 32,
+      "tune_ops": [
+        "matmul"
+      ]
+    }
+  },
+  "compile_time_s": {
+    "resnet18_unscheduled": 3.244578984000327,
+    "resnet18_dlight": 4.053190272999927,
+    "gpt2_unscheduled": 1.337216312000237,
+    "gpt2_dlight": 1.4073184709995985,
+    "resnet18_tuned": 6.070727468999394,
+    "gpt2_tuned": 1.7298235519992886
+  },
+  "T2_3": {
+    "resnet18": {
+      "kernel": "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+      "unscheduled": {
+        "kernel": "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+        "xmm": 95,
+        "ymm": 316,
+        "zmm": 0,
+        "vfmadd": 27,
+        "packed_ps": 217,
+        "scalar_ss": 62,
+        "ParallelLaunch": 0,
+        "asm_lines": 706,
+        "kernel_ms": 208.15788899987334
+      },
+      "dlight": {
+        "kernel": "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+        "xmm": 881,
+        "ymm": 1178,
+        "zmm": 488,
+        "vfmadd": 27,
+        "packed_ps": 926,
+        "scalar_ss": 186,
+        "ParallelLaunch": 1,
+        "asm_lines": 1893,
+        "kernel_ms": 107.48077433405949
+      },
+      "tuned": {
+        "kernel": "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+        "xmm": 65,
+        "ymm": 2038,
+        "zmm": 1432,
+        "vfmadd": 448,
+        "packed_ps": 2170,
+        "scalar_ss": 44,
+        "ParallelLaunch": 1,
+        "asm_lines": 2544,
+        "kernel_ms": 2.531442649978999
+      }
+    },
+    "gpt2": {
+      "kernel": "fused_matmul4_add5",
+      "unscheduled": {
+        "kernel": "fused_matmul4_add5",
+        "xmm": 48,
+        "ymm": 48,
+        "zmm": 0,
+        "vfmadd": 14,
+        "packed_ps": 37,
+        "scalar_ss": 30,
+        "ParallelLaunch": 0,
+        "asm_lines": 219
+      },
+      "dlight": {
+        "kernel": "fused_matmul4_add5",
+        "xmm": 102,
+        "ymm": 0,
+        "zmm": 0,
+        "vfmadd": 32,
+        "packed_ps": 1,
+        "scalar_ss": 66,
+        "ParallelLaunch": 1,
+        "asm_lines": 167,
+        "kernel_ms": 3513.5406969996743
+      },
+      "tuned": {
+        "kernel": "fused_matmul4_add5",
+        "xmm": 3,
+        "ymm": 388,
+        "zmm": 0,
+        "vfmadd": 24,
+        "packed_ps": 311,
+        "scalar_ss": 8,
+        "ParallelLaunch": 1,
+        "asm_lines": 503,
+        "kernel_ms": 85.60140354993564
+      }
+    }
+  },
+  "T2_3_kernel_experiment": {
+    "resnet18": {
+      "unscheduled": {
+        "kernel": "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+        "ms": 110.27531899962923,
+        "build_s": 0.19968212399908225,
+        "xmm": 95,
+        "ymm": 316,
+        "zmm": 0,
+        "vfmadd": 27,
+        "packed_ps": 217,
+        "scalar_ss": 62,
+        "ParallelLaunch": 0
+      },
+      "dlight": {
+        "kernel": "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+        "ms": 56.64259699988179,
+        "build_s": 0.37135201199998846,
+        "xmm": 881,
+        "ymm": 1178,
+        "zmm": 488,
+        "vfmadd": 27,
+        "packed_ps": 926,
+        "scalar_ss": 186,
+        "ParallelLaunch": 1
+      },
+      "metaschedule_32": {
+        "kernel": "fused_conv2d_subtract_divide_expand_dims_multiply_expand_dims_add1_relu",
+        "ms": 1.3027494005655171,
+        "build_s": 106.72232802600047,
+        "xmm": 286,
+        "ymm": 576,
+        "zmm": 10628,
+        "vfmadd": 2304,
+        "packed_ps": 4750,
+        "scalar_ss": 554,
+        "ParallelLaunch": 1
+      }
+    },
+    "gpt2": {
+      "unscheduled": {
+        "kernel": "fused_matmul_add",
+        "ms": 970.1939872000366,
+        "build_s": 0.03274603099998785,
+        "xmm": 48,
+        "ymm": 48,
+        "zmm": 0,
+        "vfmadd": 14,
+        "packed_ps": 37,
+        "scalar_ss": 30,
+        "ParallelLaunch": 0
+      },
+      "dlight": {
+        "kernel": "fused_matmul_add",
+        "ms": 312.57656479974685,
+        "build_s": 0.041663779000373324,
+        "xmm": 102,
+        "ymm": 0,
+        "zmm": 0,
+        "vfmadd": 32,
+        "packed_ps": 1,
+        "scalar_ss": 66,
+        "ParallelLaunch": 1
+      },
+      "metaschedule_32": {
+        "kernel": "fused_matmul_add",
+        "ms": 2.4784692002867814,
+        "build_s": 53.40029584600052,
+        "xmm": 0,
+        "ymm": 0,
+        "zmm": 156,
+        "vfmadd": 16,
+        "packed_ps": 96,
+        "scalar_ss": 8,
+        "ParallelLaunch": 1
+      }
+    }
+  },
+  "T2_4": {
+    "resnet18": {
+      "build": "tuned",
+      "max_abs_logit_err": 2.6702880859375e-05,
+      "top1_agreement": 1.0,
+      "tvm_ms": 30.122439499791653,
+      "torch_ms": 16.71453200015094,
+      "compile_s": 6.070727468999394,
+      "top5": [
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_add6_relu2",
+          3.6178476500936085,
+          2,
+          13.603774613507642
+        ],
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_relu4",
+          3.39860790018065,
+          1,
+          12.779392706751427
+        ],
+        [
+          "fused_conv2d9_subtract4_divide4_expand_dims3_multiply4_expand_dims3_add11_add12_relu4",
+          3.3627498500209185,
+          2,
+          12.644559822774065
+        ],
+        [
+          "fused_conv2d1_subtract1_divide1_expand_dims_multiply1_expand_dims_add2_relu1",
+          2.585527399514831,
+          2,
+          9.722060020724815
+        ],
+        [
+          "fused_conv2d3_subtract2_divide2_expand_dims1_multiply2_expand_dims1_add5_relu2",
+          2.1829581500242057,
+          1,
+          8.208325373480148
+        ]
+      ],
+      "conv_matmul_fraction": 0.9502175469776916,
+      "kernel_total_ms": 26.59443979982825
+    },
+    "gpt2": {
+      "build": "tuned",
+      "max_abs_logit_err": 0.0012359619140625,
+      "argmax_agreement": 1.0,
+      "timing_runs": [
+        10,
+        20
+      ],
+      "tvm_ms": 560.7281290003812,
+      "torch_ms": 105.69728100017528,
+      "compile_s": 1.7298235519992886,
+      "top5": [
+        [
+          "transpose3",
+          206.25249845006692,
+          1,
+          35.382423510141564
+        ],
+        [
+          "matmul6",
+          124.21720214988454,
+          1,
+          21.30934503455784
+        ],
+        [
+          "fused_matmul4_add5",
+          83.82210630097688,
+          12,
+          14.379604062693513
+        ],
+        [
+          "fused_reshape12_multiply1_power_multiply2_add6_multiply3_tir_tanh_add7_multiply4_reshape13",
+          56.07387385061884,
+          12,
+          9.619420697185763
+        ],
+        [
+          "fused_matmul5_add4",
+          50.39145825021478,
+          12,
+          8.644607607186725
+        ]
+      ],
+      "conv_matmul_fraction": 0.5230408924911859,
+      "kernel_total_ms": 582.9236044019126
+    }
+  },
+  "tuned_compile_s": {
+    "resnet18": 6.024553168999773,
+    "gpt2": 1.7250300680007058
+  }
+}
