@@ -23,7 +23,10 @@ mkdir -p "$D/code"
 cp -r "$REPO/solution/src" "$REPO/solution/scripts" "$REPO"/solution/requirements_*.txt \
       "$REPO/solution/build_notebook.py" "$REPO/solution/run_session.py" "$D/code/"
 
-for d in figures tables results ir logs; do
+# Figures live next to the report; other dumps stay under artifacts/.
+mkdir -p "$D/figures"
+cp "$REPO"/solution/figures/* "$D/figures/"
+for d in tables results ir logs; do
   [ -d "$ART/$d" ] && cp -r "$ART/$d" "$D/"
 done
 cp "$ART"/env_*.txt "$ART"/verification_*.json "$D/" 2>/dev/null || true

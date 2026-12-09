@@ -19,7 +19,8 @@ report; everything else in this repository exists to reproduce it.
 | `solution/run_session.py` | Runs one session headlessly, without Jupyter. |
 | `solution/scripts/` | Environment setup, the llama.cpp build, every Part B shell command, the notebook runner. |
 | `solution/requirements_*.txt` | Pinned dependencies, one file per session. |
-| `artifacts/` | Figures, IR and generated-code dumps, profiler outputs, benchmark logs, `tables/`, `results/`, `env_*.txt`, `verification_*.json`. |
+| `solution/figures/` | Screenshots and plots embedded in the report. |
+| `artifacts/` | IR / assembly dumps, profiler and benchmark logs, `tables/`, `results/`, `env_*.txt`, `verification_*.json`. |
 | `docs/LabManual_Codebase/` | The assignment PDF, the setup guide, and the course tutorial notebook. |
 
 Model files are **not** committed: every `.gguf`, `.tflite`, `.pt2` and compiled library is rebuilt locally by the
