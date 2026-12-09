@@ -15,7 +15,6 @@ venvs/
 *.pt2
 *.so
 *.zip
-!AI624_PA5_submission.zip
 
 # Work/scratch live under ~/ai624, not this repo. Keep them out if copied here.
 work/
