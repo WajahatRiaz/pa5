@@ -41,9 +41,9 @@ def module_cell(path):
 
 def to_nb(cells):
     nb_cells = []
-    for kind, src in cells:
+    for i, (kind, src) in enumerate(cells):
         lines = src.splitlines(keepends=True)
-        c = {'cell_type': kind, 'metadata': {}, 'source': lines}
+        c = {'cell_type': kind, 'id': 'cell-{:03d}'.format(i), 'metadata': {}, 'source': lines}
         if kind == 'code':
             c.update({'execution_count': None, 'outputs': []})
         nb_cells.append(c)
